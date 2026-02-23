@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPIE Blockchain Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-area">
+                <div class="logo-icon">🔗</div>
+                <h1>Research Ledger</h1>
+            </div>
+            
+            <div class="node-selector-container">
+                <label for="node-selector">Active Node Perspective:</label>
+                <div class="custom-select">
+                    <select id="node-selector">
+                        <option value="5000">Node 5000 (LocalPort: 5000)</option>
+                        <option value="5001">Node 5001 (LocalPort: 5001)</option>
+                        <option value="5002">Node 5002 (LocalPort: 5002)</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="main-grid">
+            
+            <!-- Left Column: Actions -->
+            <section class="action-panel">
+                
+                <div class="card action-card">
+                    <h2>Submit Research Event</h2>
+                    <form id="transaction-form" class="transaction-form">
+                        <div class="form-group">
+                            <label for="research-id">Research ID</label>
+                            <input type="text" id="research-id" placeholder="e.g. RES-2026-001" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="researcher-name">Researcher Name</label>
+                            <input type="text" id="researcher-name" placeholder="Dr. Jane Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="institution">Institution</label>
+                            <input type="text" id="institution" placeholder="University of Advanced Studies" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-type">Event Type</label>
+                            <select id="event-type" required>
+                                <option value="DATA_CREATED">Data Created</option>
+                                <option value="DATA_UPDATED">Data Updated</option>
+                                <option value="PAPER_SUBMITTED">Paper Submitted</option>
+                                <option value="PAPER_ACCEPTED">Paper Accepted</option>
+                                <option value="PAPER_PUBLISHED">Paper Published</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="data-hash">Data Hash (SHA-256)</label>
+                            <input type="text" id="data-hash" placeholder="e.g. 8d969eef..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="remarks">Remarks (Optional)</label>
+                            <input type="text" id="remarks" placeholder="Brief notes on this event">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Transaction to Pool</button>
+                    </form>
+                    <div id="tx-feedback" class="feedback-msg"></div>
+                </div>
+
+                <div class="card network-card">
+                    <h2>Network Operations</h2>
+                    <p class="section-desc">Trigger blockchain actions on the active node.</p>
+                    <div class="button-group">
+                        <button id="btn-mine" class="btn btn-accent">🔨 Mine Pending Block</button>
+                        <button id="btn-sync" class="btn btn-secondary">🔄 Resolve Conflicts & Sync</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Right Column: Ledger Visualizer -->
+            <section class="ledger-panel">
+                <div class="ledger-header">
+                    <h2>Blockchain Ledger</h2>
+                    <div class="status-indicator">
+                        <span class="pulse-dot"></span>
+                        <span id="sync-status">Live Syncing</span>
+                    </div>
+                </div>
+                
+                <div id="blockchain-container" class="blockchain-container">
+                    <!-- Blocks will be injected here via JS -->
+                    <div class="empty-state">Loading ledger data...</div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
